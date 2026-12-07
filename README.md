@@ -53,11 +53,9 @@ DAT は Olson らが 2021 年に PNAS で発表した創造性の指標です（
 | 言語 | 埋め込み | 辞書 |
 |---|---|---|
 | 英語 | GloVe 840B-300d（論文と同じ） | 公式実装の words.txt（Hunspell 由来、assets/ に同梱） |
-| 日本語 | fastText cc.ja.300（Common Crawl と Wikipedia で学習） | fastText 語彙のうち、かな・漢字または英字だけからなる上位 50 万語 |
+| 日本語 | fastText cc.ja.300（Common Crawl と Wikipedia で学習） | fastText 語彙のうち、かな・漢字だけからなる上位 30 万語 |
 
 日本語には GloVe がないため、同じ Common Crawl 系の fastText を使います。距離の分布が言語ごとに異なるので、スコアは同じ言語の中でだけ比較してください。
-
-fastText は MeCab で分かち書きした文章から学習しているため、核融合や確定申告のような複合語は語彙にありません。`score --compound` を付けると、語彙にない語を語彙にある部分（核＋融合）へ最長一致で分割し、各ベクトルの平均をその語のベクトルとして使います。論文の「辞書にない語は捨てる」という扱いから外れるので既定では無効で、results/ の計測結果にも使っていません。
 
 ### プロンプト
 
@@ -116,7 +114,6 @@ curl -L -o data/fasttext/cc.ja.300.vec.gz https://dl.fbaipublicfiles.com/fasttex
 ./bin/datbench run --runs 10             # 全モデル × 2 言語 × 2 アーム × 10 回を results/trials.jsonl に追記
 ./bin/datbench report                    # results/ranking.md と results/summary.json を生成
 ./bin/datbench score cat dog --min 2     # 任意の単語リストを採点（--lang ja で日本語）
-./bin/datbench score --lang ja --compound 核融合 確定申告 魔法 西日 精子 プロレス 手旗信号   # 語彙にない複合語を部分の平均で採点
 ```
 
 `run` は途中で止めても、同じファイルに対して再実行すれば未完了の組み合わせだけを続けます。`--models` でモデル ID を、`--family` でファミリー名を、`--lang` で言語を絞れます。

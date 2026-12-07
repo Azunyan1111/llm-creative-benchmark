@@ -32,11 +32,9 @@ The scorer is a Go port of the reference implementation ([jayolson/divergent-ass
 | Language | Embeddings | Dictionary |
 |---|---|---|
 | English | GloVe 840B-300d (as in the paper) | reference `words.txt` (Hunspell-derived, in `assets/`) |
-| Japanese | fastText cc.ja.300 (Common Crawl + Wikipedia) | the 500k most frequent kana/kanji-only or Latin-only tokens of the fastText vocabulary |
+| Japanese | fastText cc.ja.300 (Common Crawl + Wikipedia) | the 300k most frequent kana/kanji-only tokens of the fastText vocabulary |
 
 Scores are comparable within a language only.
-
-fastText is trained on MeCab-tokenised text, so Japanese compounds such as 核融合 or 確定申告 are missing from the vocabulary. `score --compound` splits such an answer into the longest vocabulary parts (核 + 融合) and uses the mean of their vectors. This departs from the paper's "drop unknown words" rule, so it is off by default and was not used for the results in `results/`.
 
 **Arms.** `thinking` sends `reasoning.effort = high`. `no-thinking` sends `none` where the provider allows switching reasoning off, else `minimal`, else the weakest allowed effort (`low`). Many models (Claude 5.5, GPT-6, Gemini 3.5+ Flash, Gemini 4, Grok 4.5+, Meta Muse, Sakana Fugu) cannot disable reasoning at all; the effort actually used and the reasoning token count are recorded with every trial. `datbench plan` prints the assignment.
 
@@ -60,7 +58,6 @@ curl -L -o data/fasttext/cc.ja.300.vec.gz https://dl.fbaipublicfiles.com/fasttex
 ./bin/datbench run --runs 10        # resumable; --models, --family, --lang to filter
 ./bin/datbench report               # results/ranking.md, results/summary.json
 ./bin/datbench score cat dog --min 2
-./bin/datbench score --lang ja --compound 核融合 確定申告 魔法 西日 精子 プロレス 手旗信号
 ```
 
 ## Layout
