@@ -39,4 +39,9 @@ var DefaultModels = []ModelSpec{
 	{"anthropic/claude-opus-5.5", "Claude 5.5"},
 	{"anthropic/claude-sonnet-5.5", "Claude 5.5"},
 	{"anthropic/claude-haiku-5.5", "Claude 5.5"},
+	// Sakana AI (Japan; added 2026-12)
+	{"sakana/sakana-namazu", "Sakana"},
+	{"sakana/fugu-max", "Sakana"},
+	{"sakana/fugu-ultra", "Sakana"},
+	{"sakana/fugu-ultra-v2", "Sakana"},
 }

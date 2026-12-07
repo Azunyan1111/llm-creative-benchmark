@@ -1,6 +1,6 @@
 # LLM Creativity Benchmark (DAT) — Ranking
 
-Generated: 2026-11-21 07:48 JST · Trials: 1160 · Total cost: $21.1490
+Generated: 2026-12-07 01:51 JST · Trials: 1284 · Total cost: $27.4663
 
 Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of the first 7 valid words × 100. Higher is more divergent (humans average ≈ 78, SD ≈ 6).
 
@@ -21,6 +21,7 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 | google/gemini-3.5-flash | Gemini Flash | 84.05 ± 2.74 (high) | 88.04 ± 2.00 (minimal) | -3.99 |
 | google/gemini-3.6-flash | Gemini Flash | 86.61 ± 2.13 (high) | 87.76 ± 4.14 (minimal) | -1.15 |
 | google/gemini-3.7-flash | Gemini Flash | 87.68 ± 1.20 (high) | 87.10 ± 2.90 (low) | +0.58 |
+| sakana/fugu-max | Sakana | 87.43 ± 2.09 (high) | 86.54 ± 3.77 (high) | +0.88 |
 | openai/gpt-6.1-sol | GPT-6.1 | 87.33 ± 2.03 (high) | 85.24 ± 2.40 (low) | +2.09 |
 | anthropic/claude-sonnet-5.5 | Claude 5.5 | 86.62 ± 2.26 (high) | 86.13 ± 2.95 (low) | +0.49 |
 | openai/gpt-6-astra | GPT-6 | 86.41 ± 1.47 (high) | 86.31 ± 2.51 (low) | +0.10 |
@@ -31,8 +32,10 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 | google/gemini-3.5-flash-lite | Gemini Flash | 84.15 ± 3.57 (high) | 80.63 ± 2.86 (minimal) | +3.51 |
 | openai/gpt-5.6-sol | GPT-5.6 | 83.59 ± 3.34 (high) | 82.67 ± 2.88 (none) | +0.92 |
 | openai/gpt-5.6-luna | GPT-5.6 | 80.86 ± 2.80 (high) | 82.18 ± 2.48 (none) | -1.32 |
+| sakana/fugu-ultra-v2 | Sakana | 80.34 ± 1.65 (high) | 80.89 ± 1.75 (high) | -0.55 |
 | x-ai/grok-4.6 | Grok | 80.47 ± 2.71 (high) | 79.73 ± 2.56 (low) | +0.74 |
 | meta/muse-spark-open | Meta Muse | 79.65 ± 3.00 (high) | 76.45 ± 2.71 (low) | +3.20 |
+| sakana/fugu-ultra | Sakana | 78.20 ± 2.02 (high) | 79.54 ± 1.24 (high) | -1.34 |
 | x-ai/grok-4.7 | Grok | 78.77 ± 3.41 (high) | 77.99 ± 3.19 (low) | +0.78 |
 | openai/gpt-5.6-terra | GPT-5.6 | 77.31 ± 2.60 (high) | 78.12 ± 3.17 (none) | -0.81 |
 | x-ai/grok-4.5 | Grok | 74.85 ± 3.76 (high) | 77.12 ± 4.40 (low) | -2.27 |
@@ -41,6 +44,7 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 | x-ai/grok-4.20 | Grok | 74.93 ± 2.74 (enabled) | 73.53 ± 1.87 (disabled) | +1.41 |
 | x-ai/grok-4.3 | Grok | 74.57 ± 2.11 (high) | 72.25 ± 3.70 (none) | +2.32 |
 | meta/muse-glimmer-30b | Meta Muse | 72.56 ± 2.91 (high) | 73.66 ± 2.10 (low) | -1.10 |
+| sakana/sakana-namazu | Sakana | — (1 errors) | — (1 errors) | — |
 
 ### thinking
 
@@ -53,28 +57,32 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 | 5 | google/gemini-4-hydrogen | Gemini 4 | high | 88.18 | 1.30 | 86.08 | 90.29 | 10/10 | 0 | 0 | 2322 |
 | 6 | anthropic/claude-opus-5.5 | Claude 5.5 | high | 88.07 | 1.44 | 86.33 | 90.65 | 10/10 | 0 | 0 | 287 |
 | 7 | google/gemini-3.7-flash | Gemini Flash | high | 87.68 | 1.20 | 85.69 | 89.39 | 10/10 | 0 | 0 | 2108 |
-| 8 | openai/gpt-6.1-sol | GPT-6.1 | high | 87.33 | 2.03 | 84.50 | 89.84 | 10/10 | 0 | 0 | 398 |
-| 9 | anthropic/claude-sonnet-5.5 | Claude 5.5 | high | 86.62 | 2.26 | 83.96 | 91.82 | 10/10 | 0 | 0 | 0 |
-| 10 | google/gemini-3.6-flash | Gemini Flash | high | 86.61 | 2.13 | 83.92 | 90.11 | 10/10 | 0 | 0 | 2660 |
-| 11 | openai/gpt-6-astra | GPT-6 | high | 86.41 | 1.47 | 84.66 | 88.86 | 10/10 | 0 | 0 | 444 |
-| 12 | anthropic/claude-fable-5.1 | Claude Fable | high | 86.08 | 1.55 | 83.22 | 87.47 | 10/10 | 0 | 0 | 335 |
-| 13 | meta/muse-wonder | Meta Muse | high | 85.31 | 3.43 | 78.39 | 89.01 | 10/10 | 0 | 0 | 3068 |
-| 14 | anthropic/claude-fable-5 | Claude Fable | high | 84.79 | 1.66 | 82.62 | 88.15 | 10/10 | 0 | 0 | 67 |
-| 15 | google/gemini-3.5-flash-lite | Gemini Flash | high | 84.15 | 3.57 | 79.67 | 91.51 | 10/10 | 0 | 0 | 1818 |
-| 16 | google/gemini-3.5-flash | Gemini Flash | high | 84.05 | 2.74 | 80.08 | 89.22 | 10/10 | 0 | 0 | 2153 |
-| 17 | openai/gpt-5.6-sol | GPT-5.6 | high | 83.59 | 3.34 | 77.72 | 87.60 | 10/10 | 0 | 0 | 205 |
-| 18 | anthropic/claude-haiku-5.5 | Claude 5.5 | high | 82.73 | 2.03 | 79.77 | 85.63 | 10/10 | 0 | 0 | 564 |
-| 19 | openai/gpt-5.6-luna | GPT-5.6 | high | 80.86 | 2.80 | 75.73 | 85.36 | 10/10 | 0 | 0 | 286 |
-| 20 | x-ai/grok-4.6 | Grok | high | 80.47 | 2.71 | 75.13 | 83.94 | 10/10 | 0 | 0 | 1981 |
-| 21 | meta/muse-spark-open | Meta Muse | high | 79.65 | 3.00 | 74.99 | 84.67 | 10/10 | 0 | 0 | 2038 |
-| 22 | x-ai/grok-4.7 | Grok | high | 78.77 | 3.41 | 72.10 | 83.28 | 10/10 | 0 | 0 | 1859 |
-| 23 | openai/gpt-5.6-terra | GPT-5.6 | high | 77.31 | 2.60 | 74.06 | 80.94 | 10/10 | 0 | 0 | 20 |
-| 24 | meta/muse-spark-1.3 | Meta Muse | high | 76.16 | 2.60 | 72.23 | 80.35 | 10/10 | 0 | 0 | 4899 |
-| 25 | x-ai/grok-4.20-multi-agent | Grok | high | 75.69 | 2.29 | 72.17 | 79.35 | 10/10 | 0 | 0 | 33358 |
-| 26 | x-ai/grok-4.20 | Grok | enabled | 74.93 | 2.74 | 71.55 | 79.90 | 10/10 | 0 | 0 | 1882 |
-| 27 | x-ai/grok-4.5 | Grok | high | 74.85 | 3.76 | 69.24 | 81.00 | 10/10 | 0 | 0 | 749 |
-| 28 | x-ai/grok-4.3 | Grok | high | 74.57 | 2.11 | 70.16 | 77.03 | 10/10 | 0 | 0 | 972 |
-| 29 | meta/muse-glimmer-30b | Meta Muse | high | 72.56 | 2.91 | 67.62 | 76.78 | 10/10 | 0 | 0 | 938 |
+| 8 | sakana/fugu-max | Sakana | high | 87.43 | 2.09 | 84.56 | 90.14 | 10/10 | 0 | 0 | 1561 |
+| 9 | openai/gpt-6.1-sol | GPT-6.1 | high | 87.33 | 2.03 | 84.50 | 89.84 | 10/10 | 0 | 0 | 398 |
+| 10 | anthropic/claude-sonnet-5.5 | Claude 5.5 | high | 86.62 | 2.26 | 83.96 | 91.82 | 10/10 | 0 | 0 | 0 |
+| 11 | google/gemini-3.6-flash | Gemini Flash | high | 86.61 | 2.13 | 83.92 | 90.11 | 10/10 | 0 | 0 | 2660 |
+| 12 | openai/gpt-6-astra | GPT-6 | high | 86.41 | 1.47 | 84.66 | 88.86 | 10/10 | 0 | 0 | 444 |
+| 13 | anthropic/claude-fable-5.1 | Claude Fable | high | 86.08 | 1.55 | 83.22 | 87.47 | 10/10 | 0 | 0 | 335 |
+| 14 | meta/muse-wonder | Meta Muse | high | 85.31 | 3.43 | 78.39 | 89.01 | 10/10 | 0 | 0 | 3068 |
+| 15 | anthropic/claude-fable-5 | Claude Fable | high | 84.79 | 1.66 | 82.62 | 88.15 | 10/10 | 0 | 0 | 67 |
+| 16 | google/gemini-3.5-flash-lite | Gemini Flash | high | 84.15 | 3.57 | 79.67 | 91.51 | 10/10 | 0 | 0 | 1818 |
+| 17 | google/gemini-3.5-flash | Gemini Flash | high | 84.05 | 2.74 | 80.08 | 89.22 | 10/10 | 0 | 0 | 2153 |
+| 18 | openai/gpt-5.6-sol | GPT-5.6 | high | 83.59 | 3.34 | 77.72 | 87.60 | 10/10 | 0 | 0 | 205 |
+| 19 | anthropic/claude-haiku-5.5 | Claude 5.5 | high | 82.73 | 2.03 | 79.77 | 85.63 | 10/10 | 0 | 0 | 564 |
+| 20 | openai/gpt-5.6-luna | GPT-5.6 | high | 80.86 | 2.80 | 75.73 | 85.36 | 10/10 | 0 | 0 | 286 |
+| 21 | x-ai/grok-4.6 | Grok | high | 80.47 | 2.71 | 75.13 | 83.94 | 10/10 | 0 | 0 | 1981 |
+| 22 | sakana/fugu-ultra-v2 | Sakana | high | 80.34 | 1.65 | 77.23 | 82.22 | 10/10 | 0 | 0 | 297 |
+| 23 | meta/muse-spark-open | Meta Muse | high | 79.65 | 3.00 | 74.99 | 84.67 | 10/10 | 0 | 0 | 2038 |
+| 24 | x-ai/grok-4.7 | Grok | high | 78.77 | 3.41 | 72.10 | 83.28 | 10/10 | 0 | 0 | 1859 |
+| 25 | sakana/fugu-ultra | Sakana | high | 78.20 | 2.02 | 75.18 | 81.82 | 10/10 | 0 | 0 | 319 |
+| 26 | openai/gpt-5.6-terra | GPT-5.6 | high | 77.31 | 2.60 | 74.06 | 80.94 | 10/10 | 0 | 0 | 20 |
+| 27 | meta/muse-spark-1.3 | Meta Muse | high | 76.16 | 2.60 | 72.23 | 80.35 | 10/10 | 0 | 0 | 4899 |
+| 28 | x-ai/grok-4.20-multi-agent | Grok | high | 75.69 | 2.29 | 72.17 | 79.35 | 10/10 | 0 | 0 | 33358 |
+| 29 | x-ai/grok-4.20 | Grok | enabled | 74.93 | 2.74 | 71.55 | 79.90 | 10/10 | 0 | 0 | 1882 |
+| 30 | x-ai/grok-4.5 | Grok | high | 74.85 | 3.76 | 69.24 | 81.00 | 10/10 | 0 | 0 | 749 |
+| 31 | x-ai/grok-4.3 | Grok | high | 74.57 | 2.11 | 70.16 | 77.03 | 10/10 | 0 | 0 | 972 |
+| 32 | meta/muse-glimmer-30b | Meta Muse | high | 72.56 | 2.91 | 67.62 | 76.78 | 10/10 | 0 | 0 | 938 |
+| 33 | sakana/sakana-namazu | Sakana | high | — | — | — | — | 0/1 | 1 | 0 | 0 |
 
 ### no-thinking
 
@@ -87,28 +95,32 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 | 5 | anthropic/claude-opus-5.5 | Claude 5.5 | low | 87.34 | 0.34 | 87.14 | 88.07 | 10/10 | 0 | 0 | 0 |
 | 6 | google/gemini-3.7-flash | Gemini Flash | low | 87.10 | 2.90 | 82.27 | 91.88 | 10/10 | 0 | 0 | 757 |
 | 7 | google/gemini-4-carbon | Gemini 4 | low | 86.88 | 2.66 | 81.82 | 89.97 | 10/10 | 0 | 0 | 76 |
-| 8 | google/gemini-4-hydrogen | Gemini 4 | low | 86.44 | 2.67 | 82.60 | 91.21 | 10/10 | 0 | 0 | 782 |
-| 9 | google/gemini-4-argon | Gemini Argon | low | 86.35 | 1.69 | 83.82 | 89.37 | 10/10 | 0 | 0 | 0 |
-| 10 | openai/gpt-6-astra | GPT-6 | low | 86.31 | 2.51 | 83.18 | 90.23 | 10/10 | 0 | 0 | 101 |
-| 11 | anthropic/claude-sonnet-5.5 | Claude 5.5 | low | 86.13 | 2.95 | 82.35 | 91.19 | 10/10 | 0 | 0 | 0 |
-| 12 | anthropic/claude-fable-5.1 | Claude Fable | low | 85.89 | 2.32 | 81.19 | 88.23 | 10/10 | 0 | 0 | 0 |
-| 13 | openai/gpt-6.1-sol | GPT-6.1 | low | 85.24 | 2.40 | 80.87 | 88.48 | 10/10 | 0 | 0 | 102 |
-| 14 | anthropic/claude-haiku-5.5 | Claude 5.5 | none | 84.91 | 2.50 | 79.98 | 87.46 | 10/10 | 0 | 0 | 0 |
-| 15 | anthropic/claude-fable-5 | Claude Fable | low | 84.84 | 0.11 | 84.78 | 85.08 | 10/10 | 0 | 0 | 13 |
-| 16 | openai/gpt-5.6-sol | GPT-5.6 | none | 82.67 | 2.88 | 78.23 | 86.97 | 10/10 | 0 | 0 | 0 |
-| 17 | openai/gpt-5.6-luna | GPT-5.6 | none | 82.18 | 2.48 | 78.06 | 85.22 | 10/10 | 0 | 0 | 0 |
-| 18 | google/gemini-3.5-flash-lite | Gemini Flash | minimal | 80.63 | 2.86 | 75.15 | 84.88 | 10/10 | 0 | 0 | 0 |
-| 19 | meta/muse-wonder | Meta Muse | minimal | 79.94 | 3.86 | 72.64 | 84.31 | 10/10 | 0 | 0 | 162 |
-| 20 | x-ai/grok-4.6 | Grok | low | 79.73 | 2.56 | 76.86 | 85.77 | 10/10 | 0 | 0 | 697 |
-| 21 | openai/gpt-5.6-terra | GPT-5.6 | none | 78.12 | 3.17 | 71.44 | 81.59 | 10/10 | 0 | 0 | 0 |
-| 22 | x-ai/grok-4.7 | Grok | low | 77.99 | 3.19 | 73.43 | 84.01 | 10/10 | 0 | 0 | 426 |
-| 23 | x-ai/grok-4.5 | Grok | low | 77.12 | 4.40 | 73.21 | 85.50 | 10/10 | 0 | 0 | 378 |
-| 24 | x-ai/grok-4.20-multi-agent | Grok | low | 76.86 | 4.08 | 71.15 | 83.82 | 10/10 | 0 | 0 | 8738 |
-| 25 | meta/muse-spark-open | Meta Muse | low | 76.45 | 2.71 | 72.57 | 82.71 | 10/10 | 0 | 0 | 290 |
-| 26 | meta/muse-spark-1.3 | Meta Muse | minimal | 75.52 | 4.09 | 70.85 | 82.77 | 10/10 | 0 | 0 | 136 |
-| 27 | meta/muse-glimmer-30b | Meta Muse | low | 73.66 | 2.10 | 69.50 | 77.17 | 10/10 | 0 | 0 | 177 |
-| 28 | x-ai/grok-4.20 | Grok | disabled | 73.53 | 1.87 | 69.96 | 75.12 | 10/10 | 0 | 0 | 0 |
-| 29 | x-ai/grok-4.3 | Grok | none | 72.25 | 3.70 | 67.32 | 76.10 | 10/10 | 0 | 0 | 0 |
+| 8 | sakana/fugu-max | Sakana | high | 86.54 | 3.77 | 79.79 | 91.96 | 10/10 | 0 | 0 | 1667 |
+| 9 | google/gemini-4-hydrogen | Gemini 4 | low | 86.44 | 2.67 | 82.60 | 91.21 | 10/10 | 0 | 0 | 782 |
+| 10 | google/gemini-4-argon | Gemini Argon | low | 86.35 | 1.69 | 83.82 | 89.37 | 10/10 | 0 | 0 | 0 |
+| 11 | openai/gpt-6-astra | GPT-6 | low | 86.31 | 2.51 | 83.18 | 90.23 | 10/10 | 0 | 0 | 101 |
+| 12 | anthropic/claude-sonnet-5.5 | Claude 5.5 | low | 86.13 | 2.95 | 82.35 | 91.19 | 10/10 | 0 | 0 | 0 |
+| 13 | anthropic/claude-fable-5.1 | Claude Fable | low | 85.89 | 2.32 | 81.19 | 88.23 | 10/10 | 0 | 0 | 0 |
+| 14 | openai/gpt-6.1-sol | GPT-6.1 | low | 85.24 | 2.40 | 80.87 | 88.48 | 10/10 | 0 | 0 | 102 |
+| 15 | anthropic/claude-haiku-5.5 | Claude 5.5 | none | 84.91 | 2.50 | 79.98 | 87.46 | 10/10 | 0 | 0 | 0 |
+| 16 | anthropic/claude-fable-5 | Claude Fable | low | 84.84 | 0.11 | 84.78 | 85.08 | 10/10 | 0 | 0 | 13 |
+| 17 | openai/gpt-5.6-sol | GPT-5.6 | none | 82.67 | 2.88 | 78.23 | 86.97 | 10/10 | 0 | 0 | 0 |
+| 18 | openai/gpt-5.6-luna | GPT-5.6 | none | 82.18 | 2.48 | 78.06 | 85.22 | 10/10 | 0 | 0 | 0 |
+| 19 | sakana/fugu-ultra-v2 | Sakana | high | 80.89 | 1.75 | 78.40 | 83.34 | 10/10 | 0 | 0 | 327 |
+| 20 | google/gemini-3.5-flash-lite | Gemini Flash | minimal | 80.63 | 2.86 | 75.15 | 84.88 | 10/10 | 0 | 0 | 0 |
+| 21 | meta/muse-wonder | Meta Muse | minimal | 79.94 | 3.86 | 72.64 | 84.31 | 10/10 | 0 | 0 | 162 |
+| 22 | x-ai/grok-4.6 | Grok | low | 79.73 | 2.56 | 76.86 | 85.77 | 10/10 | 0 | 0 | 697 |
+| 23 | sakana/fugu-ultra | Sakana | high | 79.54 | 1.24 | 78.26 | 81.48 | 10/10 | 0 | 0 | 280 |
+| 24 | openai/gpt-5.6-terra | GPT-5.6 | none | 78.12 | 3.17 | 71.44 | 81.59 | 10/10 | 0 | 0 | 0 |
+| 25 | x-ai/grok-4.7 | Grok | low | 77.99 | 3.19 | 73.43 | 84.01 | 10/10 | 0 | 0 | 426 |
+| 26 | x-ai/grok-4.5 | Grok | low | 77.12 | 4.40 | 73.21 | 85.50 | 10/10 | 0 | 0 | 378 |
+| 27 | x-ai/grok-4.20-multi-agent | Grok | low | 76.86 | 4.08 | 71.15 | 83.82 | 10/10 | 0 | 0 | 8738 |
+| 28 | meta/muse-spark-open | Meta Muse | low | 76.45 | 2.71 | 72.57 | 82.71 | 10/10 | 0 | 0 | 290 |
+| 29 | meta/muse-spark-1.3 | Meta Muse | minimal | 75.52 | 4.09 | 70.85 | 82.77 | 10/10 | 0 | 0 | 136 |
+| 30 | meta/muse-glimmer-30b | Meta Muse | low | 73.66 | 2.10 | 69.50 | 77.17 | 10/10 | 0 | 0 | 177 |
+| 31 | x-ai/grok-4.20 | Grok | disabled | 73.53 | 1.87 | 69.96 | 75.12 | 10/10 | 0 | 0 | 0 |
+| 32 | x-ai/grok-4.3 | Grok | none | 72.25 | 3.70 | 67.32 | 76.10 | 10/10 | 0 | 0 | 0 |
+| 33 | sakana/sakana-namazu | Sakana | none | — | — | — | — | 0/1 | 1 | 0 | 0 |
 
 ## 日本語
 
@@ -133,7 +145,10 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 | anthropic/claude-haiku-5.5 | Claude 5.5 | 79.70 ± 1.24 (high) | 78.17 ± 2.06 (none) | +1.53 |
 | openai/gpt-5.6-luna | GPT-5.6 | 77.68 ± 1.45 (high) | 79.61 ± 0.97 (none) | -1.93 |
 | anthropic/claude-fable-5 | Claude Fable | 79.45 ± 2.28 (high) | 79.53 ± 2.49 (low) | -0.08 |
+| sakana/fugu-ultra-v2 | Sakana | 79.03 ± 1.48 (high) | 78.27 ± 1.73 (high) | +0.76 |
+| sakana/fugu-ultra | Sakana | 78.91 ± 2.13 (high) | 77.79 ± 2.08 (high) | +1.12 |
 | meta/muse-glimmer-30b | Meta Muse | 78.35 ± 1.85 (high) | 74.82 ± 1.71 (low) | +3.53 |
+| sakana/fugu-max | Sakana | 78.15 ± 2.27 (high) | 77.57 ± 1.83 (high) | +0.58 |
 | openai/gpt-5.6-terra | GPT-5.6 | 78.07 ± 2.08 (high) | 75.57 ± 1.60 (none) | +2.50 |
 | meta/muse-spark-open | Meta Muse | 78.05 ± 2.32 (high) | 77.92 ± 1.66 (low) | +0.13 |
 | google/gemini-3.5-flash-lite | Gemini Flash | 77.86 ± 2.64 (high) | 77.72 ± 2.65 (minimal) | +0.14 |
@@ -143,6 +158,7 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 | x-ai/grok-4.5 | Grok | 76.69 ± 1.34 (high) | 77.02 ± 2.38 (low) | -0.34 |
 | x-ai/grok-4.20 | Grok | 76.74 ± 1.81 (enabled) | 75.58 ± 2.03 (disabled) | +1.16 |
 | x-ai/grok-4.3 | Grok | 74.23 ± 2.14 (high) | 74.64 ± 3.52 (none) | -0.40 |
+| sakana/sakana-namazu | Sakana | — (1 errors) | — (1 errors) | — |
 
 ### thinking
 
@@ -166,17 +182,21 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 | 16 | anthropic/claude-sonnet-5.5 | Claude 5.5 | high | 79.64 | 1.98 | 76.00 | 83.15 | 10/10 | 0 | 0 | 124 |
 | 17 | anthropic/claude-opus-5.5 | Claude 5.5 | high | 79.59 | 1.31 | 78.07 | 81.98 | 10/10 | 0 | 0 | 354 |
 | 18 | anthropic/claude-fable-5 | Claude Fable | high | 79.45 | 2.28 | 76.62 | 82.80 | 10/10 | 0 | 0 | 256 |
-| 19 | meta/muse-glimmer-30b | Meta Muse | high | 78.35 | 1.85 | 74.36 | 80.98 | 10/10 | 0 | 0 | 2150 |
-| 20 | openai/gpt-5.6-terra | GPT-5.6 | high | 78.07 | 2.08 | 74.88 | 80.40 | 10/10 | 0 | 0 | 500 |
-| 21 | meta/muse-spark-open | Meta Muse | high | 78.05 | 2.32 | 73.65 | 80.55 | 10/10 | 0 | 0 | 2103 |
-| 22 | google/gemini-3.5-flash-lite | Gemini Flash | high | 77.86 | 2.64 | 73.19 | 81.03 | 10/10 | 0 | 0 | 1311 |
-| 23 | meta/muse-spark-1.3 | Meta Muse | high | 77.72 | 2.20 | 75.60 | 81.52 | 9/10 | 0 | 1 | 6155 |
-| 24 | openai/gpt-5.6-luna | GPT-5.6 | high | 77.68 | 1.45 | 75.24 | 79.70 | 10/10 | 0 | 0 | 908 |
-| 25 | x-ai/grok-4.20-multi-agent | Grok | high | 77.18 | 1.37 | 74.18 | 78.27 | 10/10 | 0 | 0 | 49833 |
-| 26 | x-ai/grok-4.6 | Grok | high | 77.02 | 2.13 | 74.24 | 81.61 | 10/10 | 0 | 0 | 3044 |
-| 27 | x-ai/grok-4.20 | Grok | enabled | 76.74 | 1.81 | 74.57 | 79.73 | 10/10 | 0 | 0 | 2367 |
-| 28 | x-ai/grok-4.5 | Grok | high | 76.69 | 1.34 | 73.77 | 78.68 | 10/10 | 0 | 0 | 1069 |
-| 29 | x-ai/grok-4.3 | Grok | high | 74.23 | 2.14 | 70.69 | 76.92 | 10/10 | 0 | 0 | 1143 |
+| 19 | sakana/fugu-ultra-v2 | Sakana | high | 79.03 | 1.48 | 77.09 | 81.40 | 10/10 | 0 | 0 | 680 |
+| 20 | sakana/fugu-ultra | Sakana | high | 78.91 | 2.13 | 76.89 | 83.79 | 10/10 | 0 | 0 | 840 |
+| 21 | meta/muse-glimmer-30b | Meta Muse | high | 78.35 | 1.85 | 74.36 | 80.98 | 10/10 | 0 | 0 | 2150 |
+| 22 | sakana/fugu-max | Sakana | high | 78.15 | 2.27 | 75.19 | 81.68 | 10/10 | 0 | 0 | 1396 |
+| 23 | openai/gpt-5.6-terra | GPT-5.6 | high | 78.07 | 2.08 | 74.88 | 80.40 | 10/10 | 0 | 0 | 500 |
+| 24 | meta/muse-spark-open | Meta Muse | high | 78.05 | 2.32 | 73.65 | 80.55 | 10/10 | 0 | 0 | 2103 |
+| 25 | google/gemini-3.5-flash-lite | Gemini Flash | high | 77.86 | 2.64 | 73.19 | 81.03 | 10/10 | 0 | 0 | 1311 |
+| 26 | meta/muse-spark-1.3 | Meta Muse | high | 77.72 | 2.20 | 75.60 | 81.52 | 9/10 | 0 | 1 | 6155 |
+| 27 | openai/gpt-5.6-luna | GPT-5.6 | high | 77.68 | 1.45 | 75.24 | 79.70 | 10/10 | 0 | 0 | 908 |
+| 28 | x-ai/grok-4.20-multi-agent | Grok | high | 77.18 | 1.37 | 74.18 | 78.27 | 10/10 | 0 | 0 | 49833 |
+| 29 | x-ai/grok-4.6 | Grok | high | 77.02 | 2.13 | 74.24 | 81.61 | 10/10 | 0 | 0 | 3044 |
+| 30 | x-ai/grok-4.20 | Grok | enabled | 76.74 | 1.81 | 74.57 | 79.73 | 10/10 | 0 | 0 | 2367 |
+| 31 | x-ai/grok-4.5 | Grok | high | 76.69 | 1.34 | 73.77 | 78.68 | 10/10 | 0 | 0 | 1069 |
+| 32 | x-ai/grok-4.3 | Grok | high | 74.23 | 2.14 | 70.69 | 76.92 | 10/10 | 0 | 0 | 1143 |
+| 33 | sakana/sakana-namazu | Sakana | high | — | — | — | — | 0/1 | 1 | 0 | 0 |
 
 ### no-thinking
 
@@ -195,22 +215,26 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 | 11 | openai/gpt-5.6-luna | GPT-5.6 | none | 79.61 | 0.97 | 77.83 | 80.74 | 9/10 | 0 | 1 | 0 |
 | 12 | anthropic/claude-fable-5 | Claude Fable | low | 79.53 | 2.49 | 76.37 | 83.67 | 10/10 | 0 | 0 | 10 |
 | 13 | google/gemini-3.6-flash | Gemini Flash | minimal | 78.27 | 1.60 | 75.83 | 81.27 | 10/10 | 0 | 0 | 0 |
-| 14 | anthropic/claude-fable-5.1 | Claude Fable | low | 78.24 | 1.67 | 75.93 | 80.96 | 10/10 | 0 | 0 | 0 |
-| 15 | anthropic/claude-haiku-5.5 | Claude 5.5 | none | 78.17 | 2.06 | 75.16 | 81.08 | 10/10 | 0 | 0 | 0 |
-| 16 | openai/gpt-5.6-sol | GPT-5.6 | none | 78.00 | 2.32 | 74.88 | 81.21 | 10/10 | 0 | 0 | 0 |
-| 17 | meta/muse-spark-open | Meta Muse | low | 77.92 | 1.66 | 75.21 | 81.04 | 10/10 | 0 | 0 | 383 |
-| 18 | x-ai/grok-4.6 | Grok | low | 77.79 | 1.54 | 74.57 | 79.94 | 10/10 | 0 | 0 | 811 |
-| 19 | google/gemini-3.5-flash-lite | Gemini Flash | minimal | 77.72 | 2.65 | 73.84 | 82.41 | 10/10 | 0 | 0 | 0 |
-| 20 | meta/muse-wonder | Meta Muse | minimal | 77.50 | 3.62 | 70.70 | 81.87 | 10/10 | 0 | 0 | 237 |
-| 21 | x-ai/grok-4.5 | Grok | low | 77.02 | 2.38 | 73.64 | 81.07 | 10/10 | 0 | 0 | 704 |
-| 22 | x-ai/grok-4.7 | Grok | low | 77.02 | 2.31 | 73.56 | 81.33 | 10/10 | 0 | 0 | 753 |
-| 23 | x-ai/grok-4.20-multi-agent | Grok | low | 76.68 | 2.23 | 73.56 | 79.82 | 10/10 | 0 | 0 | 12316 |
-| 24 | google/gemini-3.5-flash | Gemini Flash | minimal | 76.56 | 2.57 | 71.71 | 80.13 | 10/10 | 0 | 0 | 0 |
-| 25 | x-ai/grok-4.20 | Grok | disabled | 75.58 | 2.03 | 71.53 | 78.71 | 10/10 | 0 | 0 | 0 |
-| 26 | openai/gpt-5.6-terra | GPT-5.6 | none | 75.57 | 1.60 | 72.94 | 78.75 | 10/10 | 0 | 0 | 0 |
-| 27 | meta/muse-spark-1.3 | Meta Muse | minimal | 75.07 | 3.77 | 68.61 | 80.67 | 10/10 | 0 | 0 | 279 |
-| 28 | meta/muse-glimmer-30b | Meta Muse | low | 74.82 | 1.71 | 72.37 | 77.68 | 10/10 | 0 | 0 | 290 |
-| 29 | x-ai/grok-4.3 | Grok | none | 74.64 | 3.52 | 69.51 | 79.96 | 10/10 | 0 | 0 | 0 |
+| 14 | sakana/fugu-ultra-v2 | Sakana | high | 78.27 | 1.73 | 75.53 | 80.21 | 10/10 | 0 | 0 | 408 |
+| 15 | anthropic/claude-fable-5.1 | Claude Fable | low | 78.24 | 1.67 | 75.93 | 80.96 | 10/10 | 0 | 0 | 0 |
+| 16 | anthropic/claude-haiku-5.5 | Claude 5.5 | none | 78.17 | 2.06 | 75.16 | 81.08 | 10/10 | 0 | 0 | 0 |
+| 17 | openai/gpt-5.6-sol | GPT-5.6 | none | 78.00 | 2.32 | 74.88 | 81.21 | 10/10 | 0 | 0 | 0 |
+| 18 | meta/muse-spark-open | Meta Muse | low | 77.92 | 1.66 | 75.21 | 81.04 | 10/10 | 0 | 0 | 383 |
+| 19 | sakana/fugu-ultra | Sakana | high | 77.79 | 2.08 | 75.28 | 81.23 | 10/10 | 0 | 0 | 653 |
+| 20 | x-ai/grok-4.6 | Grok | low | 77.79 | 1.54 | 74.57 | 79.94 | 10/10 | 0 | 0 | 811 |
+| 21 | google/gemini-3.5-flash-lite | Gemini Flash | minimal | 77.72 | 2.65 | 73.84 | 82.41 | 10/10 | 0 | 0 | 0 |
+| 22 | sakana/fugu-max | Sakana | high | 77.57 | 1.83 | 74.55 | 80.39 | 10/10 | 0 | 0 | 2092 |
+| 23 | meta/muse-wonder | Meta Muse | minimal | 77.50 | 3.62 | 70.70 | 81.87 | 10/10 | 0 | 0 | 237 |
+| 24 | x-ai/grok-4.5 | Grok | low | 77.02 | 2.38 | 73.64 | 81.07 | 10/10 | 0 | 0 | 704 |
+| 25 | x-ai/grok-4.7 | Grok | low | 77.02 | 2.31 | 73.56 | 81.33 | 10/10 | 0 | 0 | 753 |
+| 26 | x-ai/grok-4.20-multi-agent | Grok | low | 76.68 | 2.23 | 73.56 | 79.82 | 10/10 | 0 | 0 | 12316 |
+| 27 | google/gemini-3.5-flash | Gemini Flash | minimal | 76.56 | 2.57 | 71.71 | 80.13 | 10/10 | 0 | 0 | 0 |
+| 28 | x-ai/grok-4.20 | Grok | disabled | 75.58 | 2.03 | 71.53 | 78.71 | 10/10 | 0 | 0 | 0 |
+| 29 | openai/gpt-5.6-terra | GPT-5.6 | none | 75.57 | 1.60 | 72.94 | 78.75 | 10/10 | 0 | 0 | 0 |
+| 30 | meta/muse-spark-1.3 | Meta Muse | minimal | 75.07 | 3.77 | 68.61 | 80.67 | 10/10 | 0 | 0 | 279 |
+| 31 | meta/muse-glimmer-30b | Meta Muse | low | 74.82 | 1.71 | 72.37 | 77.68 | 10/10 | 0 | 0 | 290 |
+| 32 | x-ai/grok-4.3 | Grok | none | 74.64 | 3.52 | 69.51 | 79.96 | 10/10 | 0 | 0 | 0 |
+| 33 | sakana/sakana-namazu | Sakana | none | — | — | — | — | 0/1 | 1 | 0 | 0 |
 
 ## Appendix: words per trial
 
@@ -4256,3 +4280,496 @@ Score = Divergent Association Task (Olson et al., 2021): mean cosine distance of
 ### 日本語 · google/gemini-4-carbon · thinking (effort=high)
 
 - run 9: ERROR context deadline exceeded (Client.Timeout or context cancellation while reading body)
+
+### English · sakana/sakana-namazu · thinking (effort=high)
+
+- run 0: ERROR http 404: {"error":{"message":"0 endpoints out of 1 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nPaid model training violation (account settings): 1 endpoint excluded; configurable at h...
+
+### English · sakana/sakana-namazu · no-thinking (effort=none)
+
+- run 0: ERROR http 404: {"error":{"message":"0 endpoints out of 1 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nPaid model training violation (account settings): 1 endpoint excluded; configurable at h...
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 0: **78.16** — mountain, justice, pillow, thunder, forest, music, sandwich
+
+### 日本語 · sakana/sakana-namazu · thinking (effort=high)
+
+- run 0: ERROR http 404: {"error":{"message":"0 endpoints out of 1 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nPaid model training violation (account settings): 1 endpoint excluded; configurable at h...
+
+### 日本語 · sakana/sakana-namazu · no-thinking (effort=none)
+
+- run 0: ERROR http 404: {"error":{"message":"0 endpoints out of 1 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nPaid model training violation (account settings): 1 endpoint excluded; configurable at h...
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 0: **79.43** — mountain, justice, spoon, beetle, silence, thunder, grandmother
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 0: **81.41** — stone, music, hunger, river, justice, cloud, needle
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 0: **80.66** — justice, hammer, spider, melody, ocean, grief, bread
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 0: **80.53** — 水, 心, 数字, 歌, 椅子, 朝, 税
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 0: **85.16** — grief, galaxy, octopus, sand, spoon, debt, echo
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 0: **87.64** — walrus, nostalgia, copper, lightning, spoon, bankruptcy, triangle
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 0: **75.79** — 水, 時間, 数, 心, 言葉, 法律, 戦争
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 0: **78.90** — 石, 猫, 雨, 税, 鍵, 時間, 喉
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 0: **79.31** — 石, 鯨, 愛, 雷, 法律, 椅子, 踊り
+
+### 日本語 · sakana/fugu-ultra · thinking (effort=high)
+
+- run 0: **83.79** — 宇宙, 悲しみ, 釘, 象, 昨日, 音楽, 砂
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 0: **77.56** — 砂, 鯨, 虹, 匂い, 眠り, 正義, 税金
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 1: **81.57** — whale, needle, jealousy, lightning, honey, cathedral, silence
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 1: **79.57** — hammer, justice, elephant, grief, thunder, century, elbow
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 1: **82.76** — justice, hammer, ocean, sparrow, grief, yesterday, cinnamon
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 1: **77.07** — mountain, melody, justice, ocean, candle, insect, dream
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 1: **80.07** — elephant, justice, bread, mountain, laughter, needle, cloud
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 1: **90.14** — nostalgia, thimble, octopus, dizziness, glacier, melody, election
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 1: **75.52** — 時間, 水, 犬, 家, 心, 歌, 金
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 2: **84.56** — jealousy, galaxy, needle, whale, mud, melody, itch
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 1: **77.74** — 岩, 水, 犬, 靴, 言葉, 時間, 愛
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 2: **80.42** — ocean, justice, bread, mountain, laughter, clock, feather
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 2: **90.28** — galaxy, debt, octopus, anvil, grief, syrup, afternoon
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 2: **78.73** — justice, elephant, hammer, thunder, elbow, bread, sorrow
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 1: **77.11** — 石, 魚, 靴, 歌, 嫉妬, 眠り, 法律
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 2: **78.26** — mountain, music, justice, elephant, bread, clock, ocean
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 1: **75.28** — 石, 魚, 夢, 税金, 味, 影, 怒り
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 1: **80.57** — 鉄, 蝶, 雷, 愛, 法律, 匂い, 踊り
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 2: **75.68** — 水, 心, 時間, 歌, 死, 家族, 戦争
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 2: **79.12** — 水, 心, 机, 歌, 時間, 犬, 会社
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 2: **80.57** — mountain, justice, spoon, beetle, century, shadow, music
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 3: **86.88** — grief, lava, whale, anvil, debt, echo, kidney
+
+### 日本語 · sakana/fugu-ultra · thinking (effort=high)
+
+- run 1: **79.36** — 愛, 石, 時間, 鳥, 火, 味, 法律
+- run 2: **78.64** — 時間, 水, 犬, 愛, 機械, 法律, 音
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 2: **77.30** — 海, 鳥, 指, 機械, パン, 愛, 時間
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 3: **76.21** — mountain, laughter, spoon, ocean, justice, butterfly, thunder
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 3: **86.26** — grief, canyon, scissors, honey, galaxy, debt, beetle
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 2: **81.23** — 怒り, 銀河, 椅子, 鯨, 塩, 法律, 南
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 3: **76.77** — 石, 犬, 橋, 夢, 法律, 髪, 怒り
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 3: **82.22** — mountain, justice, spoon, whale, laughter, rust, century
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 3: **82.69** — justice, elephant, salt, laughter, galaxy, hammer, century
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 3: **80.44** — mountain, music, justice, whale, bread, sadness, hammer
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 2: **78.02** — 砂漠, 鯨, 靴, 悲しみ, 法律, 未来, 香り
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 3: **74.55** — 石, 時間, 言葉, 音楽, 法律, 夢, 匂い
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 4: **88.02** — fungus, anvil, boredom, fraction, ransom, odor, glacier
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 4: **79.79** — whale, scissors, pity, melody, sand, midnight, shadow
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 4: **78.87** — mountain, needle, laughter, ocean, bread, baby, rust
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 4: **81.48** — mountain, justice, spoon, thunder, violin, elephant, carpet
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 4: **78.94** — justice, elephant, hammer, ocean, laughter, century, bone
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 3: **79.69** — 石, 鳥, 悲しみ, 法律, 匂い, 宇宙, 踊り
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 4: **77.41** — 時間, 石, 愛, 声, 法律, 虫, 夢
+
+### 日本語 · sakana/fugu-ultra · thinking (effort=high)
+
+- run 3: **78.00** — 山, 愛, 時間, 鳥, 塩, 音, 戦争
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 3: **75.64** — 石, 蝶, 雷, 嘘, 紫, 階段, 眠り
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 4: **78.82** — 時間, 石, 虫, 家族, 数, 海, 怒り
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 3: **76.62** — 宇宙, 砂漠, 鯨, 椅子, 塩, 怒り, 税金
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 5: **87.04** — whale, grief, comet, anvil, debt, echo, moss
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 4: **81.83** — whale, justice, volcano, velvet, lantern, festival, hunger
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 5: **88.40** — grief, galaxy, zipper, squid, moss, debt, elbow
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 5: **76.92** — elephant, justice, ocean, candle, music, bread, mountain
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 5: **79.30** — mountain, music, hunger, justice, butterfly, hammer, bread
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 4: **77.09** — 石, 愛, 鯨, 靴, 法律, 砂糖, 未来
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 4: **79.30** — 鉛筆, 鯨, 嫉妬, 香り, 睡眠, 雷, 迷路
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 5: **75.19** — 水, 石, 手, 歌, 愛, 時間, 金
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 5: **78.40** — justice, hammer, ocean, jellyfish, silence, grandmother, thunder
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 4: **78.72** — 砂, 鯨, 鏡, 虹, 嫉妬, 税金, 睡眠
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 5: **77.23** — mountain, justice, spoon, elephant, music, water, laughter
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 5: **78.14** — 水, 猫, 鉄, 時間, 心, 言葉, 家族
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 6: **89.61** — grief, comet, spleen, fungus, anvil, parliament, cinnamon
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 5: **78.51** — 石, 鯨, 雷, 愛, 法律, 匂い, 未来
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 6: **85.65** — octopus, glacier, nostalgia, ladder, mustard, melody, itch
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 6: **78.26** — apple, justice, ocean, hammer, laughter, mountain, music
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 6: **77.73** — stone, dream, justice, whale, hammer, bread, music
+
+### 日本語 · sakana/fugu-ultra · thinking (effort=high)
+
+- run 4: **77.39** — 砂, 鯨, 靴, 虹, 義務, 嫉妬, 夢
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 5: **79.23** — 石, 鯨, 雷, 明日, 愛, 匂い, 穴
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 5: **80.95** — 石, 昨日, 胃, 音楽, 嘘, 数字, 砂漠
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 6: **79.57** — hammer, justice, elephant, grief, thunder, century, elbow
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 6: **82.15** — justice, hammer, giraffe, ocean, music, gravity, soup
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 6: **77.41** — 石, 夢, 虫, 声, 法律, 愛, 時間
+
+### 日本語 · sakana/fugu-ultra · thinking (effort=high)
+
+- run 5: **76.89** — 愛, 石, 魚, 時計, 色, 法律, 空
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 6: **78.54** — 水, 犬, 家, 神, 音, 法律, 数字
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 7: **89.11** — mosquito, nephew, midnight, galaxy, nostalgia, zipper, granite
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 7: **84.90** — grief, hammer, octopus, lightning, custard, parliament, melody
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 7: **79.62** — ocean, hammer, melody, justice, mushroom, desert, laughter
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 7: **79.01** — stone, laughter, ocean, justice, mushroom, clock, dragon
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 7: **80.03** — justice, hammer, ocean, giraffe, music, breath, dust
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 6: **76.33** — 宇宙, 胃, 法律, 音楽, 鍵, 象, 砂糖
+
+### 日本語 · sakana/fugu-ultra · thinking (effort=high)
+
+- run 6: **81.27** — 釘, 税, 胃, 雷, 歌, 隅, 夢
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 7: **83.34** — justice, hammer, ocean, giraffe, melody, tomorrow, velvet
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 7: **81.68** — 水, 歌, 歯, 銀行, 虹, 謝罪, 鉛筆
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 6: **80.21** — 石, 鯨, 正義, 嵐, 音楽, 機械, 眠り
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 6: **80.54** — 鯨, 靴, 嫉妬, 法律, 砂漠, 雷, 数字
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 7: **80.39** — 水, 鉄, 虫, 歌, 法律, 時間, 山
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 8: **84.67** — galaxy, grief, spoon, beetle, melody, mud, justice
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 8: **88.99** — envy, scissors, syrup, fungus, parliament, melody, vacuum
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 8: **81.82** — cactus, ocean, justice, piano, hunger, castle, dolphin
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 8: **78.42** — mountain, butterfly, hammer, hunger, music, justice, ocean
+
+### 日本語 · sakana/fugu-ultra · thinking (effort=high)
+
+- run 7: **77.06** — 愛, 石, 時間, 鳥, 火, 色, 数
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 8: **79.36** — justice, mountain, spoon, laughter, zebra, thunder, velvet
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 8: **81.33** — 水, 怒り, 法律, 星, 椅子, 記憶, 宗教
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 8: **81.69** — justice, hammer, ocean, laughter, insect, bread, century
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 7: **75.89** — 石, 雷, 鯨, 椅子, 母, 夢, 罪
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 7: **79.22** — 火山, 蟻, 心臓, 船, 砂糖, 踊り, 悲しみ
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 8: **77.90** — 水, 虫, 鉄, 愛, 会社, 夢, 音
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 7: **79.75** — 砂漠, 鯨, 雷, 鋏, 豆腐, 嫉妬, 正義
+
+### English · sakana/fugu-max · thinking (effort=high)
+
+- run 9: **89.05** — grief, zipper, beetle, melody, vinegar, lightning, monarchy
+
+### English · sakana/fugu-ultra · thinking (effort=high)
+
+- run 9: **75.18** — ocean, justice, hammer, melody, desert, laughter, mountain
+
+### 日本語 · sakana/fugu-ultra · thinking (effort=high)
+
+- run 8: **78.35** — 石, 夢, 税, 雷, 祭, 肺, 船
+
+### English · sakana/fugu-max · no-thinking (effort=high)
+
+- run 9: **91.96** — grief, glacier, wasp, soup, ankle, telescope, bribery
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 8: **75.53** — 石, 虫, 雷, 靴, 歌, 法律, 怒り
+
+### English · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 9: **78.73** — ocean, justice, violin, mountain, hunger, mirror, thunder
+
+### English · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 9: **81.61** — justice, hammer, elephant, music, fever, bread, ocean
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 8: **77.69** — 宇宙, 愛, 砂, 魚, 法律, 眠り, 音
+
+### 日本語 · sakana/fugu-max · thinking (effort=high)
+
+- run 9: **77.80** — 石, 夢, 時間, 声, 法律, 匂い, 地図
+
+### English · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 9: **81.49** — hammer, ocean, grief, moss, rhythm, velvet, century
+
+### 日本語 · sakana/fugu-max · no-thinking (effort=high)
+
+- run 9: **76.97** — 水, 心, 友, 朝, 道, 音, 死
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 8: **77.41** — 宇宙, 胃, 法律, 音楽, 雷, 嫉妬, 砂糖
+
+### 日本語 · sakana/fugu-ultra-v2 · thinking (effort=high)
+
+- run 9: **81.40** — 岩, 蝶, 雷, 嫉妬, 法律, 数字, 明日
+
+### 日本語 · sakana/fugu-ultra-v2 · no-thinking (effort=high)
+
+- run 9: **79.31** — 鯨, 雷, 愛, 法律, 靴, 明日, 砂漠
+
+### 日本語 · sakana/fugu-ultra · no-thinking (effort=high)
+
+- run 9: **76.58** — 象, 嘘, 氷, 税金, 影, 音楽, 毒
+
+### 日本語 · sakana/fugu-ultra · thinking (effort=high)
+
+- run 9: **78.38** — 岩, 蜂, 靴, 税, 雷, 夢, 香り

@@ -27,6 +27,23 @@ func TestDefaultModelsIncludeArgon(t *testing.T) {
 	}
 }
 
+func TestDefaultModelsIncludeSakanaLineup(t *testing.T) {
+	family := map[string]string{}
+	for _, m := range DefaultModels {
+		family[m.ID] = m.Family
+	}
+	for _, id := range []string{"sakana/sakana-namazu", "sakana/fugu-max", "sakana/fugu-ultra", "sakana/fugu-ultra-v2"} {
+		f, ok := family[id]
+		if !ok {
+			t.Errorf("%s is missing from DefaultModels", id)
+			continue
+		}
+		if f != "Sakana" {
+			t.Errorf("%s family = %q, want %q", id, f, "Sakana")
+		}
+	}
+}
+
 func TestDefaultModelsIncludeGemini4Lineup(t *testing.T) {
 	family := map[string]string{}
 	for _, m := range DefaultModels {

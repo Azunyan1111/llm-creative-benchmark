@@ -1,10 +1,10 @@
 # llm-creative-benchmark
 
-LLM の創造性を、Divergent Association Task（DAT、発散的連想課題）で測るベンチマークです。OpenRouter 経由で 29 モデルに「互いに意味が離れた名詞を 10 個」挙げさせ、単語の埋め込み同士の距離からスコアを計算し、思考あり・思考なしの 2 つのアームと英語版・日本語版の 2 言語で順位を付けます。手法の詳細と使い方は、結果のあとにあります。
+LLM の創造性を、Divergent Association Task（DAT、発散的連想課題）で測るベンチマークです。OpenRouter 経由で 32 モデルに「互いに意味が離れた名詞を 10 個」挙げさせ、単語の埋め込み同士の距離からスコアを計算し、思考あり・思考なしの 2 つのアームと英語版・日本語版の 2 言語で順位を付けます。手法の詳細と使い方は、結果のあとにあります。
 
 ## 結果
 
-2026 年 10 月 27 日に 26 モデル × 2 言語 × 2 アーム × 10 回の 1,040 試行を計測し、11 月 21 日に Gemini 4 の 3 モデルの 120 試行を追加しました。Carbon の思考ありの 20 試行は、トークンの上限を 64,000 に上げて計測し直しています。合計は 29 モデル、1,160 試行で、費用は再計測の分を含めて $24.36 です。各アームの上位 10 モデル（平均 ± SD、10 回）は次のとおりです。スコアは人間の平均が約 78、95 が非常に高い値です。
+2026 年 10 月 27 日に 26 モデル × 2 言語 × 2 アーム × 10 回の 1,040 試行を計測し、11 月 21 日に Gemini 4 の 3 モデルの 120 試行を、12 月 7 日に Sakana AI の Fugu 3 モデルの 120 試行を追加しました。Carbon の思考ありの 20 試行は、トークンの上限を 64,000 に上げて計測し直しています。合計は 32 モデル、1,280 試行で、費用は再計測の分を含めて $30.67 です。各アームの上位 10 モデル（平均 ± SD、10 回）は次のとおりです。スコアは人間の平均が約 78、95 が非常に高い値です。
 
 | 順位 | 英語・思考あり | 英語・思考なし | 日本語・思考あり | 日本語・思考なし |
 |---:|---|---|---|---|
@@ -15,9 +15,9 @@ LLM の創造性を、Divergent Association Task（DAT、発散的連想課題�
 | 5 | gemini-4-hydrogen 88.2 ± 1.3 | claude-opus-5.5 87.3 ± 0.3 | gemini-3.7-flash 81.1 ± 1.9 | gpt-6-astra 81.6 ± 1.7 |
 | 6 | claude-opus-5.5 88.1 ± 1.4 | gemini-3.7-flash 87.1 ± 2.9 | gemini-4-neon 80.9 ± 2.2 | gemini-3.7-flash 80.6 ± 1.7 |
 | 7 | gemini-3.7-flash 87.7 ± 1.2 | gemini-4-carbon 86.9 ± 2.7 | gpt-6.1-sol 80.7 ± 1.9 | gemini-4-neon 80.5 ± 1.4 |
-| 8 | gpt-6.1-sol 87.3 ± 2.0 | gemini-4-hydrogen 86.4 ± 2.7 | gemini-3.6-flash 80.7 ± 2.3 | claude-sonnet-5.5 80.5 ± 1.6 |
-| 9 | claude-sonnet-5.5 86.6 ± 2.3 | gemini-4-argon 86.4 ± 1.7 | gpt-5.6-sol 80.6 ± 2.0 | gemini-4-hydrogen 80.0 ± 2.6 |
-| 10 | gemini-3.6-flash 86.6 ± 2.1 | gpt-6-astra 86.3 ± 2.5 | gemini-4-argon 80.5 ± 1.8 | claude-opus-5.5 79.7 ± 1.4 |
+| 8 | fugu-max 87.4 ± 2.1 | fugu-max 86.5 ± 3.8 | gemini-3.6-flash 80.7 ± 2.3 | claude-sonnet-5.5 80.5 ± 1.6 |
+| 9 | gpt-6.1-sol 87.3 ± 2.0 | gemini-4-hydrogen 86.4 ± 2.7 | gpt-5.6-sol 80.6 ± 2.0 | gemini-4-hydrogen 80.0 ± 2.6 |
+| 10 | claude-sonnet-5.5 86.6 ± 2.3 | gemini-4-argon 86.4 ± 1.7 | gemini-4-argon 80.5 ± 1.8 | claude-opus-5.5 79.7 ± 1.4 |
 
 全体の表、順位表、各試行で実際に挙がった単語は [results/ranking.md](results/ranking.md) にあります。集計値は [results/summary.json](results/summary.json)、生データは [results/trials.jsonl](results/trials.jsonl) です。
 
@@ -32,7 +32,9 @@ LLM の創造性を、Divergent Association Task（DAT、発散的連想課題�
 - Carbon の思考ありは、ほかのモデルと同じ 16,000 トークンの上限では 20 回すべてが採点不能でした。どの回も推論だけで上限を使い切り、本文が空でした（finish_reason `length`）。そこでこの 20 回だけを上限 64,000 トークンで計測し直し、順位表にはその結果を使っています。英語は 10 回のうち 8 回を採点でき、平均 92.9 で思考ありの 1 位です。推論は 1 回あたり平均約 32,500 トークンで、1 回の応答に 7〜36 分かかりました。日本語は 1 回（80.1）しか採点できませんでした。8 回は 40 分のタイムアウトで打ち切られ、1 回はプロバイダが finish_reason `error` を返しています。英語の残りの 2 回も、タイムアウトと `error` が 1 回ずつです。
 - Carbon の英語の思考ありはほかのモデルより大きな上限で測っているため、同じ条件での比較ではありません。16,000 トークンで測った 20 回も results/trials.jsonl に残してあり、`report` は同じ組み合わせのうち最後に追記した試行（64,000 トークンの分）を使います。費用は 16,000 トークンの 20 回が $3.21、64,000 トークンの再計測が $2.94 です。タイムアウトと `error` の 11 回は費用が 0 と記録されていますが、実際に課金されなかったかは確かめていません。
 - Gemini Omni 1.1 Flash と 1.2 Flash も 11 月に OpenRouter に追加されましたが、動画を生成するモデルなので計測していません。
-- 採点不能の試行が 9 件、エラーで回答がなかった試行が 9 件あり、どちらも平均から除いています。採点不能は Argon の 5 件、Carbon の思考ありで `error` が返った 2 件、日本語の `gpt-5.6-luna` 思考なし（単語ではない文字列を返した）、日本語の `meta/muse-spark-1.3` 思考あり（推論だけで 16,000 トークンの上限を使い切り、本文が空だった）です。エラーの 9 件はどれも Carbon の思考ありのタイムアウトです。
+- `sakana/fugu-max`、`fugu-ultra`、`fugu-ultra-v2`（Sakana AI の Fugu）は、OpenRouter で公開されている日本製のモデルとして、2026 年 12 月 7 日に同じ `run` コマンドで 120 試行を計測しました（費用 $6.32）。Fugu は複数のモデルを使い分けるマルチエージェントのシステムで、reasoning が必須です。effort は `high`・`xhigh`・`max` しか受け付けないため、思考なしも `high` で測っており、2 つのアームは同じ条件です。英語では fugu-max が思考ありで 87.4（8 位）、思考なしで 86.5（8 位）でした。fugu-ultra と fugu-ultra-v2 は英語で 78〜81（19〜25 位）、日本語では 3 モデルとも 77.6〜79.0（14〜22 位）でした。
+- 同じく日本製の `sakana/sakana-namazu`（Kimi K2.6 をもとに日本語向けに追加学習したモデル）も計測対象に登録しましたが、計測できていません。唯一のエンドポイントが OpenRouter アカウントの「有料モデルの学習にデータを使うプロバイダを除外する」設定で除外され、4 試行すべてが HTTP 404 になりました。
+- 採点不能の試行が 9 件、エラーで回答がなかった試行が 13 件あり、どちらも平均から除いています。採点不能は Argon の 5 件、Carbon の思考ありで `error` が返った 2 件、日本語の `gpt-5.6-luna` 思考なし（単語ではない文字列を返した）、日本語の `meta/muse-spark-1.3` 思考あり（推論だけで 16,000 トークンの上限を使い切り、本文が空だった）です。エラーの 13 件は Carbon の思考ありのタイムアウト 9 件と、sakana-namazu の 4 件です。
 
 ## 測定方法
 
@@ -51,9 +53,11 @@ DAT は Olson らが 2021 年に PNAS で発表した創造性の指標です（
 | 言語 | 埋め込み | 辞書 |
 |---|---|---|
 | 英語 | GloVe 840B-300d（論文と同じ） | 公式実装の words.txt（Hunspell 由来、assets/ に同梱） |
-| 日本語 | fastText cc.ja.300（Common Crawl と Wikipedia で学習） | fastText 語彙のうち、かな・漢字だけからなる上位 30 万語 |
+| 日本語 | fastText cc.ja.300（Common Crawl と Wikipedia で学習） | fastText 語彙のうち、かな・漢字または英字だけからなる上位 50 万語 |
 
 日本語には GloVe がないため、同じ Common Crawl 系の fastText を使います。距離の分布が言語ごとに異なるので、スコアは同じ言語の中でだけ比較してください。
+
+fastText は MeCab で分かち書きした文章から学習しているため、核融合や確定申告のような複合語は語彙にありません。`score --compound` を付けると、語彙にない語を語彙にある部分（核＋融合）へ最長一致で分割し、各ベクトルの平均をその語のベクトルとして使います。論文の「辞書にない語は捨てる」という扱いから外れるので既定では無効で、results/ の計測結果にも使っていません。
 
 ### プロンプト
 
@@ -68,7 +72,7 @@ OpenRouter の `reasoning.effort` で制御します。
 | thinking | `high` |
 | no-thinking | `none`。使えないモデルは `minimal`、それもなければそのモデルが許す最低の effort（`low`） |
 
-Claude 5.5 系、GPT-6 系、Gemini 3.5 以降の Flash、Gemini 4 系、Grok 4.5 以降、Meta Muse は推論を完全には切れません（OpenRouter のカタログで `mandatory: true`）。これらの no-thinking は「最低 effort」であり、実際に使った effort と reasoning トークン数を結果に記録しています。effort の段階を持たず on/off だけのモデル（grok-4.20）は `enabled: true/false` で切り替えます。割り当ては `datbench plan` で確認できる仕組みです。
+Claude 5.5 系、GPT-6 系、Gemini 3.5 以降の Flash、Gemini 4 系、Grok 4.5 以降、Meta Muse、Sakana の Fugu は推論を完全には切れません（OpenRouter のカタログで `mandatory: true`）。これらの no-thinking は「最低 effort」であり、実際に使った effort と reasoning トークン数を結果に記録しています。effort の段階を持たず on/off だけのモデル（grok-4.20）は `enabled: true/false` で切り替えます。割り当ては `datbench plan` で確認できる仕組みです。
 
 温度などのサンプリング設定は送らず、各プロバイダの既定値に任せています。
 
@@ -84,6 +88,7 @@ Claude 5.5 系、GPT-6 系、Gemini 3.5 以降の Flash、Gemini 4 系、Grok 4.
 | Grok 4.2 以上 | x-ai/grok-4.20, grok-4.20-multi-agent, grok-4.3, grok-4.5, grok-4.6, grok-4.7 |
 | Meta Muse | meta/muse-wonder, muse-spark-1.3, muse-spark-open, muse-glimmer-30b |
 | Claude | anthropic/claude-fable-5, claude-fable-5.1, claude-opus-5.5, claude-sonnet-5.5, claude-haiku-5.5 |
+| Sakana | sakana/fugu-max, fugu-ultra, fugu-ultra-v2, sakana-namazu |
 
 ## セットアップ
 
@@ -111,6 +116,7 @@ curl -L -o data/fasttext/cc.ja.300.vec.gz https://dl.fbaipublicfiles.com/fasttex
 ./bin/datbench run --runs 10             # 全モデル × 2 言語 × 2 アーム × 10 回を results/trials.jsonl に追記
 ./bin/datbench report                    # results/ranking.md と results/summary.json を生成
 ./bin/datbench score cat dog --min 2     # 任意の単語リストを採点（--lang ja で日本語）
+./bin/datbench score --lang ja --compound 核融合 確定申告 魔法 西日 精子 プロレス 手旗信号   # 語彙にない複合語を部分の平均で採点
 ```
 
 `run` は途中で止めても、同じファイルに対して再実行すれば未完了の組み合わせだけを続けます。`--models` でモデル ID を、`--family` でファミリー名を、`--lang` で言語を絞れます。

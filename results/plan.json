@@ -1,43 +1,41 @@
 [
   {
-    "id": "google/gemini-4-carbon",
-    "family": "Gemini 4",
+    "id": "sakana/fugu-max",
+    "family": "Sakana",
     "reasoning_mandatory": true,
     "supported_efforts": [
-      "low",
-      "medium",
-      "high"
+      "high",
+      "xhigh",
+      "max"
     ],
     "thinking_effort": "high",
-    "no_thinking_effort": "low",
+    "no_thinking_effort": "high",
     "no_thinking_is_true_off": false
   },
   {
-    "id": "google/gemini-4-hydrogen",
-    "family": "Gemini 4",
+    "id": "sakana/fugu-ultra",
+    "family": "Sakana",
     "reasoning_mandatory": true,
     "supported_efforts": [
-      "low",
-      "medium",
       "high",
-      "xhigh"
+      "xhigh",
+      "max"
     ],
     "thinking_effort": "high",
-    "no_thinking_effort": "low",
+    "no_thinking_effort": "high",
     "no_thinking_is_true_off": false
   },
   {
-    "id": "google/gemini-4-neon",
-    "family": "Gemini 4",
+    "id": "sakana/fugu-ultra-v2",
+    "family": "Sakana",
     "reasoning_mandatory": true,
     "supported_efforts": [
-      "low",
-      "medium",
       "high",
-      "xhigh"
+      "xhigh",
+      "max"
     ],
     "thinking_effort": "high",
-    "no_thinking_effort": "low",
+    "no_thinking_effort": "high",
     "no_thinking_is_true_off": false
   }
 ]
